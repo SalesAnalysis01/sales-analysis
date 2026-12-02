@@ -1,0 +1,11 @@
+{
+    "total_revenue": 16008872.12,
+    "total_orders": 99441,
+    "average_order_value": 160.99,
+    "repeat_customer_rate_pct": 3.12,
+    "repeat_customers": 2997,
+    "late_delivery_rate_pct": 7.98,
+    "avg_review_ontime": 4.3,
+    "avg_review_late": 2.57,
+    "top_category": "health_beauty"
+}

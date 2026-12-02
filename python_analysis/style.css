@@ -1,0 +1,47 @@
+/* Business Insights */
+
+.insights-section {
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.insights-section h2 {
+    color: #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.insight-card {
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 4px solid #38bdf8;
+    transition: transform 0.3s ease;
+}
+
+.insight-card:hover {
+    transform: translateY(-5px);
+}
+
+.insight-card h3 {
+    color: #38bdf8;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.insight-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+}

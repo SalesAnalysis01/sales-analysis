@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Analysis Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.6rem; color: #38bdf8; }
+    select { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    .card h3 { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; }
+    .card .value { font-size: 1.7rem; font-weight: 700; color: #f8fafc; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+    .chart-box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    .chart-box h2 { font-size: 1.05rem; margin-bottom: 14px; color: #e2e8f0; }
+    .full-width { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sales Analysis & Management Dashboard</h1>
+      <p style="color:#94a3b8; font-size:0.9rem;">Live MySQL + Flask Analytics (Olist E-Commerce Dataset)</p>
+    </div>
+    <div>
+      <label for="stateFilter" style="margin-right:8px; color:#94a3b8;">Filter by State:</label>
+      <select id="stateFilter">
+        <option value="ALL">All States</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="card"><h3>Total Revenue</h3><div class="value" id="kpiRevenue">--</div></div>
+    <div class="card"><h3>Total Orders</h3><div class="value" id="kpiOrders">--</div></div>
+    <div class="card"><h3>Average Order Value</h3><div class="value" id="kpiAov">--</div></div>
+    <div class="card"><h3>Late Delivery Rate</h3><div class="value" id="kpiLate">--</div></div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="chart-box full-width">
+      <h2>Monthly Sales Revenue Trend</h2>
+      <canvas id="monthlyChart" height="90"></canvas>
+    </div>
+    <div class="chart-box">
+      <h2>Top 10 Product Categories (Revenue)</h2>
+      <canvas id="categoryChart" height="220"></canvas>
+    </div>
+    <div class="chart-box">
+      <h2>Payment Methods Distribution</h2>
+      <canvas id="paymentChart" height="220"></canvas>
+    </div>
+  </section>
+
+  <script>
+    let monthlyChart, categoryChart, paymentChart;
+    let statesLoaded = false;
+
+    async function loadDashboard(state = "ALL") {
+      const res = await fetch(`/api/dashboard-data?state=${state}`);
+      const data = await res.json();
+
+      if (!statesLoaded) {
+        const select = document.getElementById("stateFilter");
+        data.states.forEach(st => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = st;
+          select.appendChild(opt);
+        });
+        statesLoaded = true;
+      }
+
+      document.getElementById("kpiRevenue").textContent = `R$ ${data.kpis.total_revenue.toLocaleString()}`;
+      document.getElementById("kpiOrders").textContent = data.kpis.total_orders.toLocaleString();
+      document.getElementById("kpiAov").textContent = `R$ ${data.kpis.aov.toLocaleString()}`;
+      document.getElementById("kpiLate").textContent = `${data.kpis.late_rate}%`;
+
+      if (monthlyChart) monthlyChart.destroy();
+      monthlyChart = new Chart(document.getElementById("monthlyChart"), {
+        type: "line",
+        data: {
+          labels: data.monthly.labels,
+          datasets: [{ label: "Revenue (R$)", data: data.monthly.values, borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.15)", fill: true, tension: 0.3 }]
+        },
+        options: { plugins: { legend: { labels: { color: "#e2e8f0" } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
+      });
+
+      if (categoryChart) categoryChart.destroy();
+      categoryChart = new Chart(document.getElementById("categoryChart"), {
+        type: "bar",
+        data: {
+          labels: data.categories.labels,
+          datasets: [{ label: "Revenue (R$)", data: data.categories.values, backgroundColor: "#818cf8" }]
+        },
+        options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
+      });
+
+      if (paymentChart) paymentChart.destroy();
+      paymentChart = new Chart(document.getElementById("paymentChart"), {
+        type: "doughnut",
+        data: {
+          labels: data.payments.labels,
+          datasets: [{ data: data.payments.values, backgroundColor: ["#38bdf8", "#34d399", "#fbbf24", "#f87171", "#a78bfa"] }]
+        },
+        options: { plugins: { legend: { labels: { color: "#e2e8f0" } } } }
+      });
+    }
+
+    document.getElementById("stateFilter").addEventListener("change", (e) => loadDashboard(e.target.value));
+    loadDashboard();
+  </script>
+</body>
+</html>

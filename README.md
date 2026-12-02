@@ -43,6 +43,7 @@ brazilian-ecommerce-platform/
   - `sql/01_schema.sql` — `CREATE DATABASE`, all 9 normalized `CREATE TABLE` statements with `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, indexes, and 3 BI views (`vw_order_summary`, `vw_category_revenue`, `vw_seller_performance`).
   - `sql/02_seed_data.sql` — All 1,103 relational `INSERT INTO` rows matching the web storefront.
   - `sql/03_analysis_queries.sql` — Analytical SQL queries (monthly GMV, category revenue, state SLA %, delivery-vs-rating correlation, payment installments, and RFM CTE).
+  - `sql/04_normalization_1nf_2nf_3nf_bcnf.sql` — Step-by-step MySQL normalization lab (**UNF → 1NF → 2NF → 3NF → BCNF**) with Lossless Join verification queries.
 - **Kaggle Olist CSV Importer**: Import official Kaggle Olist CSV files locally with automatic table detection.
 
 ### 3. Data Analysis — BI & Visualizations

@@ -445,6 +445,9 @@ JOIN products p ON w.product_id = p.product_id;`
               <button onclick="DbmsUI.loadRepoSQLFile('sql/03_analysis_queries.sql')" class="w-full text-left px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-50 text-xs font-mono font-semibold text-blue-800 transition">
                 📊 Load sql/03_analysis_queries.sql
               </button>
+              <button onclick="DbmsUI.loadRepoSQLFile('sql/04_normalization_1nf_2nf_3nf_bcnf.sql')" class="w-full text-left px-3 py-2 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-50 text-xs font-mono font-semibold text-blue-800 transition">
+                🧩 Load sql/04_normalization_1nf_2nf_3nf_bcnf.sql
+              </button>
             </div>
           </div>
 
@@ -648,6 +651,7 @@ JOIN products p ON w.product_id = p.product_id;`
               <a href="sql/01_schema.sql" download class="underline hover:text-blue-700">01_schema.sql</a>
               <a href="sql/02_seed_data.sql" download class="underline hover:text-blue-700">02_seed_data.sql</a>
               <a href="sql/03_analysis_queries.sql" download class="underline hover:text-blue-700">03_analysis_queries.sql</a>
+              <a href="sql/04_normalization_1nf_2nf_3nf_bcnf.sql" download class="underline hover:text-blue-700">04_normalization_1nf_2nf_3nf_bcnf.sql</a>
             </div>
           </div>
 
